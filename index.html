@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adidas - Business Case Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .font-anton {
+            font-family: 'Anton', sans-serif;
+        }
+        .slide {
+            min-height: 100vh;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .slide-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+        .adidas-stripes {
+            position: absolute;
+            top: 50%;
+            left: -2rem;
+            transform: translateY(-50%) rotate(-30deg);
+            width: 20%;
+            opacity: 0.05;
+        }
+        .slide-header {
+            position: absolute;
+            top: 3rem;
+            left: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .slide-footer {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            font-size: 0.875rem;
+            color: #999;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .nav-button {
+            position: fixed;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 9999px;
+            width: 3rem;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 50;
+        }
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        #prev-slide {
+            bottom: 6rem;
+        }
+        #next-slide {
+            bottom: 2rem;
+        }
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background-color: white;
+            width: 0%;
+            z-index: 100;
+            transition: width 0.1s ease-out;
+        }
+        /* Animation styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .logo-img {
+            filter: invert(1);
+        }
+        .reveal-1 { transition-delay: 0.1s; }
+        .reveal-2 { transition-delay: 0.2s; }
+        .reveal-3 { transition-delay: 0.3s; }
+        .reveal-4 { transition-delay: 0.4s; }
+
+        /* Slide 8 Custom Styles */
+        .slide-8-bg {
+            background: linear-gradient(135deg, #0f1419 0%, #1a2332 100%);
+        }
+        .slide-8-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px; /* Adjusted from 60px */
+        }
+        .slide-8-logo {
+            width: 50px;
+            height: 50px;
+            background: #ffffff;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 70%, 50% 100%, 0% 70%);
+        }
+        .slide-8-team-text {
+            font-size: 16px;
+            letter-spacing: 3px;
+            font-weight: 300;
+            color: #a0aec0;
+        }
+        .slide-8-main-title {
+            font-size: clamp(32px, 4vw, 56px); /* Adjusted from 64px */
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 60px; /* Adjusted from 80px */
+            line-height: 1.2;
+        }
+        .slide-8-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Adjusted from 320px */
+            gap: 24px; /* Adjusted from 30px */
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .slide-8-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px 30px; /* Adjusted padding */
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+        }
+        .slide-8-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+        .slide-8-icon-container {
+            width: 70px; /* Adjusted from 80px */
+            height: 70px; /* Adjusted from 80px */
+            margin: 0 auto 24px; /* Adjusted margin */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            font-size: 36px; /* Adjusted from 40px */
+        }
+        .slide-8-card-title {
+            font-size: 24px; /* Adjusted from 28px */
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px; /* Adjusted from 25px */
+            color: #ffffff;
+        }
+        .slide-8-card-content {
+            font-size: 15px; /* Adjusted from 16px */
+            line-height: 1.7; /* Adjusted from 1.8 */
+            color: #cbd5e0;
+            text-align: center;
+            flex-grow: 1;
+        }
+        .slide-8-metric {
+            display: inline-block;
+            background: rgba(79, 172, 254, 0.15);
+            padding: 3px 10px; /* Adjusted padding */
+            border-radius: 8px;
+            font-weight: 600;
+            color: #4facfe;
+            margin: 0 2px;
+        }
+        .icon-gradient-1 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .icon-gradient-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .icon-gradient-3 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .icon-gradient-4 { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
+        </style>
+        </head>
+        <body class="bg-black text-white overflow-hidden">
+            <div id="progress-bar"></div>
+        
+            <div id="slide-container" class="slide-container">
+                <!-- Slide 1: Title -->
+                <section id="slide-1" class="slide bg-black flex-col items-center justify-center text-center p-8">
+                    <div class="adidas-stripes">
+                        <svg viewBox="0 0 100 70" fill="white"><path d="M0 55.4L31.1 0H48.2L17.1 55.4z M42.2 55.4L73.3 0H90.4L59.3 55.4z M84.4 55.4L115.5 0H132.6L101.5 55.4z"></path></svg>
+                    </div>
+                    <h2 class="reveal text-xl md:text-2xl font-light text-gray-300 tracking-wider">BUSINESS CASE PRESENTATION</h2>
+                    <h1 class="reveal font-anton text-6xl md:text-9xl my-4 tracking-wider reveal-1">SENIOR MANAGER<br>PRODUCT SUPPLY</h1>
+                    <div class="reveal w-24 h-1 bg-white my-6 reveal-2"></div>
+                    <p class="reveal text-xl md:text-2xl font-semibold reveal-3">Flint Ntshangase</p>
+                    <p class="reveal text-lg text-gray-400 reveal-4">October 20, 2025</p>
+                    <div class="absolute bottom-8 text-gray-500 animate-bounce">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                    </div>
+                </section>
+        
+                <!-- Slide 2: About Me -->
+                <section id="slide-2" class="slide p-8 md:p-16">
+                    <div class="slide-header">
+                        <img src="files/adidaslogo1.png" alt="adidas logo" class="h-8 md:h-10 logo-img"/>
+                        <span class="text-gray-400 text-sm md:text-base">ABOUT ME</span>
+                    </div>
+                    <div class="w-full max-w-7xl mx-auto">
+                        <h1 class="reveal font-anton text-5xl md:text-7xl mb-12 text-center">A Strategic Planning Leader.</h1>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="reveal md:col-span-2 text-lg text-gray-300 space-y-4 reveal-1">
+                                <p>Extensive experience in the retail clothing sector, specializing in driving profitable stock management, strategic departmental planning, and team leadership.</p>
+                                <p>Demonstrated expertise in steering clothing divisions to achieve market-leading profitability through innovative stock management and effective strategic planning.</p>
+                                <p>Committed to leading teams towards achieving exceptional business outcomes, emphasizing skills development and autonomous decision-making. <span class="font-bold text-white">Awarded Excellence for Innovation & Exceptional Performance at Superbalist (2023 & 2024).</span></p>
+                            </div>
+                            <div class="reveal space-y-6 reveal-2">
+                                <div class="glass-card p-6">
+                                    <p class="font-anton text-4xl text-green-400">R400M+</p>
+                                    <p class="font-semibold text-gray-200">Additional revenue from forecast innovation</p>
+                                </div>
+                                <div class="glass-card p-6">
+                                    <p class="font-anton text-4xl text-green-400">50%+</p>
+                                    <p class="font-semibold text-gray-200">Growth in divisions via strategic planning</p>
+                                </div>
+                                <div class="glass-card p-6">
+                                    <p class="font-anton text-4xl text-green-400">-22%</p>
+                                    <p class="font-semibold text-gray-200">Reduced aged stock from 40% to 18%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="slide-footer">2 / 12</div>
+                </section>
+        
+                <!-- Slide 3: Experience Overview -->
+                <section id="slide-3" class="slide p-8 md:p-16">
+                     <div class="slide-header">
+                        <img src="files/adidaslogo1.png" alt="adidas logo" class="h-8 md:h-10 logo-img"/>
+                        <span class="text-gray-400 text-sm md:text-base">EXPERIENCE OVERVIEW</span>
+                    </div>
+                    <div class="w-full max-w-7xl mx-auto">
+                        <h1 class="reveal font-anton text-5xl md:text-7xl mb-12 text-center">Career Milestones.</h1>
+                        <div class="space-y-8">
+                            <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-8 reveal-1">
+                                <div class="text-right">
+                                    <h3 class="text-2xl font-bold">Planning Manager</h3>
+                                    <p class="text-gray-400">Superbalist.com</p>
+                                </div>
+                                <div class="md:col-span-2 glass-card p-6">
+                                    <p class="text-gray-200">Headed company-wide planning across all divisions. Managed a team of 10 planners, driving divisional growth of over 50%. Redesigned the planning organization and implemented transformative tools.</p>
+                                </div>
+                            </div>
+                            <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-8 reveal-2">
+                                <div class="text-right">
+                                    <h3 class="text-2xl font-bold">Senior Planner</h3>
+                                    <p class="text-gray-400">Takealot.com</p>
+                                </div>
+                                <div class="md:col-span-2 glass-card p-6">
+                                     <p class="text-gray-200">Founding member of the planning division. Built the core planning tool (IBM TM1). Managed a portfolio representing nearly 50% of total retail. Previously turned around underperforming departments.</p>
+                                </div>
+                            </div>
+                            <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-8 reveal-3">
+                                 <div class="text-right">
+                                    <h3 class="text-2xl font-bold">Merchandise Planner</h3>
+                                    <p class="text-gray-400">Truworths</p>
+                                </div>
+                                <div class="md:col-span-2 glass-card p-6">
+                                    <p class="text-gray-200">Managed a R400M+ department. Co-created a new merchandise allocation system (Trumac), developed a new store grading methodology, and built a sophisticated algorithm to automate stock planning.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-footer">3 / 12</div>
+                </section>
+
+        <!-- Slide 4: Key Projects & Innovations -->
+        <section id="slide-4" class="slide p-8 md:p-16">
+            <div class="slide-header">
+                <img src="files/adidaslogo1.png" alt="adidas logo" class="h-8 md:h-10 logo-img"/>
+                <span class="text-gray-400 text-sm md:text-base">KEY PROJECTS & INNOVATIONS</span>
+            </div>
+            <div class="w-full max-w-7xl mx-auto">
+                 <h1 class="reveal font-anton text-5xl md:text-7xl mb-12 text-center">Building the Future of Retail.</h1>
+                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                    <div class="reveal glass-card p-6 reveal-1">
+                        <h3 class="text-xl font-bold mb-2">Forecast Flow</h3>
+                        <p class="text-gray-300">A Python-based predictive tool that generated +R250M in a single season by replacing historical averages with SKU-level demand forecasting.</p>
+                    </div>
+                    <div class="reveal glass-card p-6 reveal-2">
+                        <h3 class="text-xl font-bold mb-2">Allocation System (Trumac)</h3>
+                        <p class="text-gray-300">Co-created a new allocation system incorporating qualitative store data, leading to more accurate inventory plans.</p>
+                    </div>
+                     <div class="reveal glass-card p-6 reveal-3">
+                        <h3 class="text-xl font-bold mb-2">Brand Plan Tool</h3>
+                        <p class="text-gray-300">Pioneered a tool to optimize brand performance and revenue by aligning stock with market trends, moving beyond simple historical data.</p>
+                    </div>
+                    <div class="reveal glass-card p-6 reveal-4">
+                        <h3 class="text-xl font-bold mb-2">Store Grade Comparison</h3>
+                        <p class="text-gray-300">Established a new standard for store profile comparison, ensuring optimal planning for each unique store.</p>
+                    </div>
+                    <div class="reveal glass-card p-6" style="transition-delay: 0.5s;">
+                        <h3 class="text-xl font-bold mb-2">IBM TM1 Planning Tool</h3>
+                        <p class="text-gray-300">Designed and built the foundational planning tool for Takealot, which became the lifeblood of the planning division.</p>
+                    </div>
+                     <div class="reveal glass-card p-6" style="transition-delay: 0.6s;">
+                        <h3 class="text-xl font-bold mb-2">Optimal WOS Algorithm</h3>
+                        <p class="text-gray-300">Developed a Matlab algorithm to automate Ideal Weeks of Supply calculations, reducing a months-long task to minutes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">4 / 12</div>
+        </section>
+
+        <!-- Slide 5: Education & Certifications -->
+        <section id="slide-5" class="slide p-8 md:p-16">
+            <div class="slide-header">
+                <img src="files/adidaslogo1.png" alt="adidas logo" class="h-8 md:h-10 logo-img"/>
+                <span class="text-gray-400 text-sm md:text-base">EDUCATION & COMPETENCIES</span>
+            </div>
+            <div class="w-full max-w-7xl mx-auto">
+                <h1 class="reveal font-anton text-5xl md:text-7xl mb-12 text-center">Foundation of Expertise.</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="reveal reveal-1">
+                        <h2 class="text-3xl font-bold mb-2">BSc in Computational and Applied Mathematics</h2>
+                        <p class="text-xl text-gray-400 mb-4">University of the Witwatersrand</p>
+                        <p class="text-gray-300 mb-8">Gained advanced knowledge in mathematical modeling, advanced data analysis, complex problem-solving, and computational techniques.</p>
+                        <h2 class="text-3xl font-bold mb-4 mt-8">Technical Skills & Certifications</h2>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="bg-blue-900/50 text-blue-300 text-base font-semibold px-4 py-2 rounded-full">Python Data Analysis</span>
+                            <span class="bg-blue-900/50 text-blue-300 text-base font-semibold px-4 py-2 rounded-full">Inventory Control</span>
+                            <span class="bg-blue-900/50 text-blue-300 text-base font-semibold px-4 py-2 rounded-full">Merchandise Financial Planning</span>
+                            <span class="bg-blue-900/50 text-blue-300 text-base font-semibold px-4 py-2 rounded-full">Looker</span>
+                            <span class="bg-blue-900/50 text-blue-300 text-base font-semibold px-4 py-2 rounded-full">Qlik Sense</span>
+                             <span class="bg-blue-900/50 text-blue-300 text-base font-semibold px-4 py-2 rounded-full">Advanced Excel</span>
+                        </div>
+                    </div>
+                    <div class="reveal reveal-2">
+                    
+                    <div class="reveal glass-card p-8 bg-gray-900/50 mt-8" style="transition-delay: 0.7s;">
+                   <h3 class="text-xl font-bold mb-4">Credentials</h3>
+                   <img src="files/supplychaincert1.jpg" alt="Supply Chain Certificate" class="rounded-lg">
+                </div>
+                    </div>
+
+            </div>
+            <div class="slide-footer">5 / 12</div>
+        </section>
+
+        <!-- Slide 6: Case Study Title -->
+        <section id="slide-6" class="slide bg-gray-900 flex-col items-center justify-center text-center p-8" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('files/Adidas-VA-Waterfront-2.jpg'); background-size: cover; background-position: center;">
+            <h2 class="reveal text-xl md:text-2xl font-light text-gray-200 tracking-wider">PART 2: THE BUSINESS CASE</h2>
+            <h1 class="reveal font-anton text-6xl md:text-8xl my-4 max-w-6xl tracking-wider reveal-1">Transforming Forecasting & Inventory at Superbalist.com</h1>
+            <div class="reveal w-24 h-1 bg-white my-6 reveal-2"></div>
+            <p class="reveal text-lg md:text-xl text-gray-300 max-w-3xl reveal-3">A case study on solving a complex supply and demand challenge through system innovation and cross-functional leadership.</p>
+            <div class="slide-footer">6 / 12</div>
+        </section>
+
+        <!-- Slide 7: The Approach -->
+        <section id="slide-7" class="slide bg-black p-8 md:p-16">
+            <div class="slide-header">
+                <img src="files/adidaslogo1.png" alt="adidas logo" class="h-8 md:h-10 logo-img"/>
+                <span class="text-gray-400 text-sm md:text-base">THE APPROACH</span>
+            </div>
+            <div class="w-full max-w-7xl mx-auto">
+                <h1 class="reveal font-anton text-5xl md:text-7xl mb-8">From Flawed Averages to Precise Demand.</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="reveal glass-card p-8 border-red-500/30 reveal-1">
+                        <h2 class="text-2xl font-bold flex items-center gap-3 mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-400"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> The Problem</h2>
+                        <p class="text-gray-300 mb-6">Superbalist's buying science was fundamentally broken, relying on inaccurate "average optimums" and slow, manual forecasting.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3"><strong class="font-anton text-3xl text-red-400">40%</strong> <span><strong class="block">High Aged Stock:</strong> A costly liability tying up capital and warehouse space.</span></li>
+                            <li class="flex items-start gap-3"><strong class="font-anton text-3xl text-red-400">64%</strong> <span><strong class="block">POOR Availability (NOOS & Replen):</strong> Missed revenue due to our top sellers being OOS.</span></li>
+                            <li class="flex items-start gap-3"><strong class="font-anton text-3xl text-red-400">Millions</strong> <span><strong class="block">Missed Revenue:</strong> Inability to react to in-season trends, leaving millions on the table.</span></li>
+                            <li class="flex items-start gap-3"><strong class="font-anton text-3xl text-red-400">5</strong> <span><strong class="block">Days to Accuracely Forecast 100 Products:</strong> Extreme inefficiency paralyzed proactive decision-making.</span></li>
+                        </ul>
+                    </div>
+                    <div class="reveal glass-card p-8 border-green-500/30 reveal-2">
+                        <h2 class="text-2xl font-bold flex items-center gap-3 mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-400"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> The Objectives</h2>
+                        <p class="text-gray-300 mb-6">A clear set of goals to overhaul the entire buying methodology from the ground up.</p>
+                        <ol class="space-y-4 list-decimal list-inside font-semibold">
+                            <li>Dramatically reduce aged stock and improve inventory health and Selltru.</li>
+                            <li>Increase Availability to 95% for Noos (never out of stock) & Replen lines.</li>
+                            <li>Unlock new revenue streams by improving in-season agility.</li>
+                            <li>Increase forecast speed and accuracy to enable proactive decision-making.</li>
+                            <li>Fundamentally shift the business to a precise, data-driven range buying science, and improve Assortment Plan for 3P business.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">7 / 12</div>
+        </section>
+
+        <!-- Slide 8: Leadership & Impact -->
+        <section id="slide-8" class="slide p-8 md:p-16 slide-8-bg">
+            <div class="slide-header">
+                <img src="files/adidaslogo1.png" alt="adidas logo" class="h-8 md:h-10 logo-img"/>
+                <span class="text-gray-400 text-sm md:text-base">LEADERSHIP & IMPACT</span>
+            </div>
+            <div class="w-full max-w-7xl mx-auto">
+                <h1 class="reveal font-anton text-5xl md:text-7xl mb-12 text-center reveal-1">Transforming Teams & Driving Results.</h1>
+                
+                <div class="slide-8-cards-container">
+                    <div class="slide-8-card reveal reveal-2">
+                        <div class="slide-8-icon-container icon-gradient-1">👥</div>
+                        <h2 class="slide-8-card-title">Team Formation & Development</h2>
+                        <p class="slide-8-card-content">
+                            Restructured planning organization introducing strategic roles including Demand Planners and Central Planner positions. Led and mentored teams of <span class="slide-8-metric">10+ planners</span>, achieving <span class="slide-8-metric">15% productivity improvement</span> through optimized workflows. Successfully developed multiple planners from trainees to high-performing senior roles, creating a culture of autonomous decision-making and innovation.
+                        </p>
+                    </div>
+                    
+                    <div class="slide-8-card reveal reveal-3">
+                        <div class="slide-8-icon-container icon-gradient-2">📊</div>
+                        <h2 class="slide-8-card-title">Influencing Through Data</h2>
+                        <p class="slide-8-card-content">
+                            Built comprehensive Looker dashboards and planning tools that became the foundation of organizational reporting. Transformed black-box processes into transparent, data-driven decision-making frameworks. Presented strategic reprojections directly to executive leadership, earning trust through accuracy and actionable insights that shaped company direction.
+                        </p>
+                    </div>
+                    
+                    <div class="slide-8-card reveal reveal-4">
+                        <div class="slide-8-icon-container icon-gradient-3">🚀</div>
+                        <h2 class="slide-8-card-title">Innovation & Tools</h2>
+                        <p class="slide-8-card-content">
+                            Pioneered forecasting technology that generated <span class="slide-8-metric">R250M+ revenue</span> in one season. Developed Python-based tools processing <span class="slide-8-metric">10k SKUs in 2 mins</span> vs 5 days manually. Created allocation systems and optimization algorithms still in active use, reducing aged stock from <span class="slide-8-metric">40% to 18%</span> while improving profitability.
+                        </p>
+                    </div>
+                    
+                     <div class="slide-8-card reveal" style="transition-delay: 0.5s;">
+                        <div class="slide-8-icon-container icon-gradient-4">💰</div>
+                        <h2 class="slide-8-card-title">Business Impact & Growth</h2>
+                        <p class="slide-8-card-content">
+                            Drove divisional growth exceeding <span class="slide-8-metric">50%</span> through strategic planning and merchandising. Managed portfolios of <span class="slide-8-metric">100,000+ SKUs</span>. Increased full-price sell-through by <span class="slide-8-metric">8%</span>, cleared <span class="slide-8-metric">R50M+ deadstock</span>, and transformed underperforming departments into top performers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">8 / 12</div>
+        </section>
+
+        <!-- Slide 9: Systems & Process -->
+        <section id="slide-9" class="slide bg-black p-8 md:p-16">
+            <div class="slide-header">
+                 <img src="files/adidaslogo1.png" alt="adidas logo" class="h-8 md:h-10 logo-img"/>
+                 <span class="text-gray-400 text-sm md:text-base">SYSTEMS & PROCESS</span>
+            </div>
+            <div class="w-full max-w-7xl mx-auto">
+                <h1 class="reveal font-anton text-5xl md:text-7xl mb-12 text-center reveal-1">A Foundational Overhaul.</h1>
+                 <div class="reveal relative reveal-1">
+                     <div class="absolute top-1/2 left-0 right-0 h-0.5 bg-gray-700"></div>
+                     <div class="absolute top-1/2 left-1/2 h-8 w-8 -ml-4 -mt-4 rounded-full bg-white text-black flex items-center justify-center font-bold z-10">VS</div>
+                     <div class="grid grid-cols-2 gap-8">
+                         <div class="text-right pr-8">
+                             <h3 class="text-2xl font-bold mb-2 text-gray-400">BASELINE</h3>
+                             <p>Manual spreadsheets and legacy systems using historical averages. No capability for precise, like-for-like product demand forecasting.</p>
+                         </div>
+                         <div class="text-left pl-8">
+                             <h3 class="text-2xl font-bold mb-2 text-white">TRANSFORMED</h3>
+                             <p>Integrated "Forecast Flow" tool with the data warehouse, with real-time reporting layers in Looker for full business visibility.</p>
+                         </div>
+                     </div>
+                </div>
+                <h2 class="reveal font-anton text-3xl text-center my-12 tracking-wider reveal-2">THE KEY UNLOCKS</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center">
+                    <div class="reveal glass-card p-8 reveal-3">
+                        <h3 class="text-xl font-bold mb-2">The Methodological Shift</h3>
+                        <p class="text-gray-300 mb-4">From "Average Optimums" to</p>
+                        <p class="font-bold text-2xl text-green-400">Precise "Like-on-Like" Product Demand Optimums.</p>
+                        <p class="text-gray-300 mt-4">We stopped planning for the average and started planning for the specific product.</p>
+                    </div>
+                    <div class="reveal glass-card p-8 reveal-4">
+                        <h3 class="text-xl font-bold mb-2">The Speed Revolution</h3>
+                        <p class="text-gray-300 mb-4">Productivity increased by over</p>
+                        <p class="font-bold text-5xl text-green-400">20,000x</p>
+                        <p class="text-gray-300 mt-4">Forecasting <strong class="text-white">10,000 SKUs in 2 minutes</strong>, enabling proactive weekly trading decisions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">9 / 12</div>
+        </section>
+
+        <!-- Slide 10: Challenges & Solves -->
+        <section id="slide-10" class="slide bg-gray-900 p-8 md:p-16">
+            <div class="slide-header">
+                <img src="files/adidaslogo1.png" alt="adidas logo" class="h-8 md:h-10 logo-img"/>
+                <span class="text-gray-400 text-sm md:text-base">CHALLENGES & SOLVES</span>
+            </div>
+            <div class="w-full max-w-7xl mx-auto">
+                 <h1 class="reveal font-anton text-5xl md:text-7xl mb-12 text-center reveal-1">Overcoming Inertia.</h1>
+                 <div class="space-y-8">
+                     <div class="reveal grid grid-cols-1 md:grid-cols-5 gap-8 reveal-1">
+                         <div class="md:col-span-2">
+                             <h3 class="text-2xl font-bold text-red-400">Challenge 1: Cultural Resistance</h3>
+                             <p class="text-gray-300">The buying and planning teams were deeply ingrained in the "old way" of doing things. There was natural skepticism towards a new, automated system.</p>
+                         </div>
+                         <div class="md:col-span-3 glass-card p-6">
+                             <h3 class="text-2xl font-bold text-green-400">Solve: Let Success Be the Loudest Voice</h3>
+                             <p class="text-gray-200">A phased rollout and hands-on training built initial confidence. The undeniable financial success of the pilot program (<strong class="text-white">+R250 million in one season</strong>) became the most powerful change management tool, quickly converting skeptics into champions.</p>
+                         </div>
+                     </div>
+                     <div class="reveal grid grid-cols-1 md:grid-cols-5 gap-8 reveal-2">
+                         <div class="md:col-span-2">
+                             <h3 class="text-2xl font-bold text-red-400">Challenge 2: Data Governance</h3>
+                             <p class="text-gray-300">Ensuring the tool had clean, reliable data was critical. Initial data structures were not optimized for this kind of granular analysis.</p>
+                         </div>
+                         <div class="md:col-span-3 glass-card p-6">
+                             <h3 class="text-2xl font-bold text-green-400">Solve: Create Shared Responsibility</h3>
+                             <p class="text-gray-200">Collaborated with the data team to establish new data governance standards. By making the tool's outputs highly visible via Looker, data integrity became a transparent, business-wide responsibility, not just an IT problem.</p>
+                         </div>
+                     </div>
+                 </div>
+            </div>
+           <div class="slide-footer">10 / 12</div>
+       </section>
+       
+       <!-- Slide 11: The Value -->
+        <section id="slide-11" class="slide bg-black p-8 md:p-16">
+            <div class="slide-header">
+                <img src="files/adidaslogo1.png" alt="adidas logo" class="h-8 md:h-10 logo-img"/>
+                <span class="text-gray-400 text-sm md:text-base">THE VALUE</span>
+            </div>
+            <div class="w-full max-w-7xl mx-auto">
+                 <h1 class="reveal font-anton text-5xl md:text-7xl mb-12 text-center reveal-1">Driving Profitability & Strategic Growth.</h1>
+                 <p class="reveal text-lg text-gray-300 max-w-4xl mb-12 reveal-1">This project delivered transformative, quantifiable results that directly improved the company's financial health and market position.</p>
+                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 mb-12">
+                     <div class="reveal glass-card p-6 text-center reveal-2">
+                         <p class="font-anton text-5xl text-green-400">+R<span data-count="250">0</span>M</p>
+                         <p class="font-semibold">Revenue</p>
+                         <p class="text-sm text-gray-400">In-season, first summer</p>
+                     </div>
+                     <div class="reveal glass-card p-6 text-center reveal-3">
+                         <p class="font-anton text-5xl text-green-400"><span data-count="40">0</span>% <span class="text-white mx-1">&rarr;</span> 18%</p>
+                         <p class="font-semibold">Aged Stock</p>
+                         <p class="text-sm text-gray-400">Drastically reduced</p>
+                     </div>
+                     <div class="reveal glass-card p-6 text-center reveal-4">
+                         <p class="font-anton text-5xl text-green-400">+<span data-count="8">0</span>%</p>
+                         <p class="font-semibold">Full-Price Sell-Thru</p>
+                         <p class="text-sm text-gray-400">Improved margin</p>
+                     </div>
+                     <div class="reveal glass-card p-6 text-center" style="transition-delay: 0.5s;">
+                         <p class="font-anton text-5xl text-green-400">><span data-count="20000">0</span>x</p>
+                         <p class="font-semibold">Productivity</p>
+                         <p class="text-sm text-gray-400">Forecasting speed</p>
+                     </div>
+                 </div>
+                 <div class="reveal glass-card p-8 bg-gray-900/50" style="transition-delay: 0.6s;">
+                     <h3 class="text-xl font-bold mb-4">Relevance to adidas</h3>
+                     <p class="text-gray-200">This experience directly mirrors the requirements of the Senior Manager Product Supply role—stabilizing new systems (like T4RM), implementing robust planning processes (post-FPS 2.0), and collaborating with stakeholders to convert demand into supply effectively. I am confident my experience can add significant value to the EM South team.</p>
+                 </div>
+            </div>
+            <div class="slide-footer">11 / 12</div>
+        </section>
+
+        <!-- Slide 12: Q&A -->
+        <section id="slide-12" class="slide bg-black flex-col items-center justify-center text-center p-8">
+             <div class="adidas-stripes" style="left: auto; right: -2rem; transform: translateY(-50%) rotate(0deg);">
+                 <img src="files/adidaslogo.svg" alt="adidas logo" class="h-20 mb-8 logo-img"/>
+            </div>
+            <img src="files/adidaslogo1.png" alt="adidas logo" class="reveal h-20 mb-8 logo-img"/>
+            <h1 class="reveal font-anton text-8xl md:text-9xl my-4 tracking-wider reveal-1">THANK YOU</h1>
+            <div class="reveal w-24 h-1 bg-white my-6 reveal-2"></div>
+            <p class="reveal text-2xl font-semibold reveal-3">Q & A</p>
+            <div class="slide-footer">12 / 12</div>
+        </section>
+
+    </div>
+
+    <!-- Navigation -->
+    <div id="prev-slide" class="nav-button opacity-0 md:opacity-100">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+    </div>
+    <div id="next-slide" class="nav-button opacity-0 md:opacity-100">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slideContainer = document.getElementById('slide-container');
+            const slides = Array.from(document.querySelectorAll('.slide'));
+            const prevButton = document.getElementById('prev-slide');
+            const nextButton = document.getElementById('next-slide');
+            const progressBar = document.getElementById('progress-bar');
+            let currentSlide = 0;
+            let isScrolling;
+
+            function scrollToSlide(slideIndex) {
+                if (slideIndex >= 0 && slideIndex < slides.length) {
+                    slides[slideIndex].scrollIntoView({ behavior: 'smooth' });
+                    currentSlide = slideIndex;
+                }
+            }
+            
+            // --- Navigation Events ---
+            prevButton.addEventListener('click', () => scrollToSlide(currentSlide - 1));
+            nextButton.addEventListener('click', () => scrollToSlide(currentSlide + 1));
+            
+            window.addEventListener('keydown', (e) => {
+                if(e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+                    e.preventDefault();
+                    scrollToSlide(currentSlide + 1);
+                } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                    e.preventDefault();
+                    scrollToSlide(currentSlide - 1);
+                }
+            });
+            
+            // --- Update Progress Bar & Current Slide ---
+            slideContainer.addEventListener('scroll', () => {
+                const totalScroll = slideContainer.scrollHeight - slideContainer.clientHeight;
+                const progress = (slideContainer.scrollTop / totalScroll) * 100;
+                progressBar.style.width = `${progress}%`;
+
+                window.clearTimeout(isScrolling);
+                isScrolling = setTimeout(() => {
+                    const scrollPosition = slideContainer.scrollTop + (slideContainer.clientHeight / 2);
+                    currentSlide = slides.findIndex(slide => scrollPosition >= slide.offsetTop && scrollPosition < slide.offsetTop + slide.offsetHeight);
+                }, 66);
+            });
+
+            // --- Animate on Scroll ---
+            const animateCounter = (el) => {
+                // Return if the element is already animated to prevent re-running
+                if (el.dataset.animated) return;
+                el.dataset.animated = 'true';
+                
+                const target = +el.getAttribute('data-count');
+                const duration = 2000; // Animation duration in milliseconds
+                let startTimestamp = null;
+
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    el.innerText = Math.floor(progress * target).toLocaleString();
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Animate general elements
+                        const revealElements = entry.target.querySelectorAll('.reveal');
+                        revealElements.forEach(el => el.classList.add('visible'));
+
+                        // Animate counters
+                        const counters = entry.target.querySelectorAll('[data-count]');
+                        counters.forEach(counter => {
+                           animateCounter(counter);
+                        });
+                    }
+                });
+            }, { threshold: 0.4 });
+
+            slides.forEach(slide => {
+                observer.observe(slide);
+            });
+        });
+    </script>
+</body>
+</html>
