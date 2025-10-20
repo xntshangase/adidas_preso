@@ -1,0 +1,121 @@
+﻿Dear Hiring Manager,
+
+
+I hope you’re well. I took some time to think about some of the things I may not have mentioned during our interview. Please see them below.
+
+
+1. Truworths: Merchandise Planner
+Core Duties
+-         Managed the Men’s Shoes Department with an annual turnover of about R400 million.
+-         Managed portfolio finances: financial planning and sales re-projections.
+-         Worked closely with Buyers and suppliers to create a balanced assortment across all store profiles while capitalizing on excellent performers and managing the risk on slow sellers, as well as bring in newness.
+-         Managed a team a two Trainee Planners.
+-         Deliver against key financial KPI’s within the department (sales, margin, stock cover etc.)
+-         Managed and optimizing replenishment models to maximize profitability.
+-         Qualitative and Quantitative analysis to find opportunities.
+ 
+Accomplishment
+
+
+   1. Allocation (Trumac)
+
+
+Successfully co-created a new merchandise allocation system which helps planners incorporate qualitative data from store operatives into store sales and inventories plans. I developed the specs and led a team of planners and software engineers to build the tool.
+
+
+   2. Grade Comparison
+Created a new store profile comparison method which is now a standard in the business. It essentially makes sure that each store is planned appropriately in order to optimize each store’s turn over. This ensured that each store had the correct plan, which is absolutely essential for optimal allocation.
+
+
+   3. Optimal Weeks of Stock Algorithm
+I wrote an algorithm on Matlab which automatically creates new Ideal Weeks of Supply for each category for the entire business using sophisticated statistical modeling which I built myself. Previously this was done manually and would take months to be completed for a one department, now it only takes 2 minutes, saving the company a lot of time and money (with efficient stock turn management). This is a summary of how it worked.
+* It would use a time series analysis to determine the sales trend for a 12 months rolling period (it also allowed the planners to use custom plans if they wished to)
+* The user would input their desired stock turn for each category and department.
+* Then users would input their desired seasonal clearance (the industry standard for Fashion was 95%), so I would use it as default but the user could amend if they wished to.
+* Then it would determine markdown on the standard markdown periods using historical factors and current trends.
+* Then it would run the algorithm that would then derive the required optimal Ideal WOS for each category, for each month.
+* These ideal weeks of supply would then be used by the business to plan stock and used as KPI stock targets. I’ve attached a sample of my code.
+
+
+   4. Lead Training Workshops
+I lead a team of planners that ran training workshops for trainee planners, I ran the Excel Workshop and Allocation Workshop. In these workshops we taught the trainees how the allocation process works as I was the subject matter expert.
+   5. I led a team of two Trainees (Sifisosethu Khumalo, Ameer Esterhzuin), I forwarded their details as my reference on my leadership abilities. I trained them such that they are successful planners. 
+Sifisosethu Khumalo, can attest for all the above major projects I’ve mentioned. It is my understanding that these tools are still in use.
+2. Takealot.com
+   1. Department Manager.
+      1. As a department manager the below were my core duties.
+
+
+* Develop a comprehensive strategy/plan to drive growth across the department in sales, brands, suppliers and new product listings
+* Source and prioritize new brands and suppliers according to this growth plan and in line with market trends and consumer demand
+* Deliver against key financial and service level performance indicators within the department (sales, margin, listings availability, stock cover etc.)
+* Manage and develop supplier relationships, negotiate good prices, improve trading terms and manage suppliers according to strict SLAs
+* Develop a promotional program, source great deals and manage site merchandising for the department
+* Support the operations team in delivering a world-class customer experience – monitor department returns, support the customer service team on product queries and resolving any customer complaints
+* Optimize the department’s performance and the achievement of required outcomes through effective people management
+
+
+      2. Major Achievements.
+* When I first joined I took over Computer Components (data storage, networking, accessories, peripherals, components, and computer monitors). It was a poor performing department when I first took it, and I turned it around to one of the best performing departments in the business. 
+One of the best decisions I made when I was in charge of computer components was that I took a calculated risk and made a deal with Huawei in which I bought all the stock that was available in the market of the Huawei 4G router (specifically the B311, and B315). I negotiated an extremely good price. I had foreseen that once lockdown hit, there would be a surge in demand for 4G routers because a lot of South Africans don't have access to fibre, so the best way to connect was via 4G (at that time). As a result my forecast turned out to be true, and we were ready for the surge in demand and I made the company a lot of money and profit (plus I brought on a lot of new customers, as I was the only one from my main competitors who had stock).
+I bought a couple of brands to South Africa:
+* Keychron (a keyboard brand), I saw them on kickstarter and contacted them directly and asked them to supply us. It was a resounding success as I tapped into the niche keyboard market, and I was the first person to bring them to South Africa (they contunue to be successful). 
+https://www.takealot.com/all?filter=Brand:Keychron
+* Another major brand I brought onto our shores was linksys (which is in the top 5 brands for networking). Prior to that it was not widely available.
+https://www.takealot.com/all?filter=Brand:Linksys
+* There are many more brands I brought which I mention if you’d like.
+
+
+As a result of all my achievements I was promoted to run the TV and Audio department, which is the biggest department in takealot (in terms of annual revenue).
+* As a TV and Audio department manager the below were my major achievements:
+   * I bought TCL (the second fastest selling TV brand in the world in terms of shipments). I negotiated all the trading terms that we have with them, I created a bridge between Takealot and TCL HQ. It has been doing well since we brought it on.
+   * I brought Sony onto our platform, prior to my time, Takealot couldn’t get them onboard (even though our competitors had them). I decided to go straight to Sony international to open the dialog, and after negotiations they were happy to come on board (through one of our distributors SMD).
+   * I grew this department by over 50% during my time there and increased our profitability (I did that by renegotiating the trading terms of my top suppliers and included advertising rebates which boosted our bottom line).
+   * I create a range of Private Label Audio products along with my private label specialist (PowerUp - https://www.takealot.com/tv-audio-video/audio-25966?filter=Brand:PowerUp). Prior to my involvement we didn’t have private label audio products. This allows us to boost our margins.
+   * I had many other achievements.
+
+
+   2. Senior Planner
+Then the business decided that we needed a planning division (prior to that the department managers had to do their own planning). I was then their first hire after the planning manager as a senior planner to help build the division up given my deep understanding of our business and my experience as a super planner building systems.
+Core duties:
+* Oversee the In-stock function including demand planning, ordering and capacity management in line with department strategy
+* Deliver accurate insights and reports on a timely basis on which department managers can base commercial decisions and deliver on revenue and margin plans
+* Create sustainable In-stock systems and processes in partnership with central analytics, technical and product teams
+* Planning management to support department procurement cycles including but not limited to; seasonality, promotion planning, reaction, import purchasing & continual replenishment
+* Develop & own the bottom up budgeting plan cycle and reviews in line with performance, margin, stock turn & departmental strategy objectives
+* Own and compile the annual retail sales budget, quarterly plan, working plan as well as on-going reforecasting at category and product levels to ensure budgets are achieved
+* Manage end to end inventory availability and inventory health including: improved in-stock rates (availability), inventory planning at categorisation, systematic forecasting, markdown and clearance provisions, return to supplier activities and warehouse space management
+* Drive process improvement and operational excellence within our supplier base by reducing costs, defects, and lead times, while increasing innovation, automation, and economies of scale
+* Drive complex business analysis that identifies opportunities to improve cost structure and profitability, focusing on continual contribution margin improvements.
+* I have the biggest portfolio amongst the 3 Senior Planners (my portfolio is almost 50% of total Retail)
+
+
+                Achievements:
+* I built our entire planning tool. This tool is the lifeblood of the planning division.I worked with a consulting company (iOCO) to build an IBM Planning tool (TM1), I designed the specs and built it along with the consultants and I published the tool which we are currently using as our primary planning tool.
+* I drive the planning of our sales (recently I ran our reprojection from end to end, where I built the tools for the planners to use and steer them along with sense checking their plans). I then presented the numbers to our exco as my manager was away on leave.
+* I built a process tool that converts our plan into cubes for each storage type (bulk, shelving, decking, racking and white goods), so we can see how much space our plan requires so we can plan our capacity. This is a very important tool used by the business to determine how much expansion is required by our DC’s in order for the business to achieve its growth targets.
+* I’m essentially the 2IC within the planning division. People look to me for guidance and leadership when my manager is not around.
+* My reference Bulungisa Jarana can confirm the above.
+
+
+3. Superbalist.com, Cape Town — Planning Manager
+Apr 2023 — Present
+* Leadership in Company-Wide Planning: Head the planning team for the entire company, driving the development and execution of a comprehensive merchandise financial planning strategy. My planning team spans across all divisions which are: Kidwear and Baby, Menswear, Womenswear, Footwear, Home & Living, Beauty and Accessories. Managing a team of 10 high performing Planners. I’ve helped the business clawback market share, with some divisions growing by over 50% through my ability to trade the business, transforming the business into a profit making business.
+
+* Strategic Financial Planning: Spearheaded the formulation of detailed merchandise budgets, sales targets, and open-to-buy plans. Utilized advanced performance analytics to dynamically adjust stock levels, maximizing profit margins across various sales channels.
+
+* Operational and Supplier Collaboration: Experienced in optimizing operational efficiencies and supplier relations to ensure seamless stock management and profitability.
+
+* Organizational Redesign: Redesigned the planning organization structure and optimized team roles, which enhanced the merchandise planning function. Implemented strategic new processes and decision workflows, improving team productivity by 15% and achieving more with a lean team structure, thereby reducing operational costs.
+
+* Innovative Tools and Processes: 
+   * Brand Plan: Pioneered the development of the Brand Planning Tool, which significantly optimized brand performance and generated additional revenue by aligning closely with market trends and consumer preferences. Prior to this, the business didn’t even consider brand planning, they were merely using historical contributions.
+   * Forecasting Tool: I deployed Forecast Flow (internally known as Forecast Toolkie). This robust and accurate forecasting tool, which I had developed prior to joining the company, proved to be a game-changer. It generated an additional R250 million in revenue last summer alone (through in-season trading) – revenue that would not have existed otherwise – directly relieving the financial strain and enabling Superbalist to thrive immensely. Beyond this immediate impact, the Forecast tool fundamentally transformed Superbalist's range buying science by shifting from inaccurate "average optimums" to precise, like-on-like, product demand-based optimums. This led to a dramatic reduction in aged stock, from 40% to 18%, and a significant improvement in overall profitability. To date, the Forecast tool has handled forecasts exceeding R700 million. Its unmatched speed allows it to forecast 10,000 SKUs in just 2 minutes, a stark contrast to the previous method where planners could only manage 100 products in 5 days. Explore the tool's transformative capabilities: forecastflows.com/demos
+
+      * Process Optimization: Led the implementation of a new merchandising planning process across softlines and hardlines categories, establishing clear KPIs, workflows, and data governance standards. This initiative increased full-price sell-through by 8% and enhanced overall merchandising effectiveness. 
+
+      * Technology Integration: Led the evaluation, selection, and implementation of a new Merchandise Financial Planning system, significantly improving planning capabilities across the organization with successful vendor integration and system adoption. Also built numerous looker reports and dashboards, which have now become the bedrock of our reporting for the 
+
+
+Kind Regards,
+Flint

@@ -4,8 +4,7 @@
 # Build output
 /dist
 
-# Project-specific folders
-/files
+
 
 # Environment variables
 .env
